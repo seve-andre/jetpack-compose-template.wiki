@@ -19,7 +19,7 @@ Assuming:
   ```kotlin
     // BEFORE
     const val applicationId = "com.mitch.appname"
-    
+
     // AFTER
     const val applicationId = "com.mitch.todo"
   ```
@@ -33,8 +33,14 @@ Assuming:
     option java_package = "com.mitch.todo";
   ```
 
-- rename [AppName.kt](https://github.com/seve-andre/android-jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/appname/AppName.kt) to `TodoApplication.kt`
+- rename [AppName.kt](https://github.com/seve-andre/android-jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/appname/AppName.kt) to `TodoApplication.kt` and its class:
+  ```kotlin
+    // BEFORE
+    class AppName : Application()
 
+    // AFTER
+    class TodoApplication : Application()
+  ```
 - in [AndroidManifest.xml](https://github.com/seve-andre/android-jetpack-compose-template/blob/main/app/src/main/AndroidManifest.xml):
   ```xml
     <!-- BEFORE -->
@@ -104,8 +110,6 @@ Assuming:
     abstract class TodoDatabase : RoomDatabase() {
     }
   ```
-
-- `appname.db` and `providesAppDatabase()` in `di/DatabaseModule.kt`
 
 - in [DatabaseModule.kt](https://github.com/seve-andre/android-jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/appname/di/DatabaseModule.kt):
   ```kotlin
