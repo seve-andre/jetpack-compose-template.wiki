@@ -3,7 +3,7 @@ Assuming:
 1. domain name = `com.mitch`
 2. app name = `Todo`
 
-## What to update
+## What to edit
 - in [settings.gradle.kts](https://github.com/seve-andre/android-jetpack-compose-template/blob/main/settings.gradle.kts):
   ```gradle.kts
     // BEFORE
