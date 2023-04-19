@@ -15,13 +15,13 @@ Assuming:
 
 - package name from `com.mitch.appname` to `com.mitch.todo` [see how](https://stackoverflow.com/a/29092698/15696479)
 
-- in [AppConfig.kt](https://github.com/seve-andre/android-jetpack-compose-template/blob/main/buildSrc/src/main/kotlin/AppConfig.kt):
+- in [app build.gradle.kts](https://github.com/seve-andre/android-jetpack-compose-template/blob/main/app/build.gradle.kts):
   ```kotlin
     // BEFORE
-    const val applicationId = "com.mitch.appname"
+    val packageName = "com.mitch.appname"
 
     // AFTER
-    const val applicationId = "com.mitch.todo"
+    val packageName = "com.mitch.todo"
   ```
 
 - in [user_preferences.proto](https://github.com/seve-andre/android-jetpack-compose-template/blob/main/app/src/main/proto/user_preferences.proto):
@@ -135,7 +135,7 @@ Assuming:
 
 - to change formatting rules, edit [detekt.yml](https://github.com/seve-andre/android-jetpack-compose-template/blob/main/app/config/detekt/detekt.yml)
 
-- to change dependencies, their versions, plugins and android configuration, edit the files in [this folder](https://github.com/seve-andre/android-jetpack-compose-template/tree/main/buildSrc/src/main/kotlin)
+- to change versions, dependencies and plugins, edit [this file](https://github.com/seve-andre/android-jetpack-compose-template/blob/main/gradle/libs.versions.toml)
 
 ## Next steps
 - `Make Project` to generate all the files needed to run the app
