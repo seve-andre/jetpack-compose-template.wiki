@@ -84,19 +84,14 @@ Assuming:
     <!-- AFTER -->
     <string name="app_name">Todo</string>
   ```
-  > :warning: do this for every strings.xml file (i.e. for every app supported language)
+  > [!WARNING]
+  > do this for every strings.xml file (i.e. for every app supported language)
 
 - app supported languages in:
-  - [locales_config.xml](https://github.com/seve-andre/android-jetpack-compose-template/blob/main/app/src/main/res/xml/locales_config.xml):
-
-  - [build.gradle.kts](https://github.com/seve-andre/android-jetpack-compose-template/blob/main/app/build.gradle.kts)
-    - change the language tags in `resourceConfigurations.addAll(listOf("en", "it"))`
-  
   - [AppLanguage.kt](https://github.com/seve-andre/android-jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/appname/util/AppLanguage.kt)
   
-  > :warning: all the language tags should match in the 3 points above
-  
-  > :warning: you must also create the `res/values-*language tag*` folder containing the `strings.xml` file for each language
+  > [!WARNING]
+  > you must also create the `res/values-*language tag*` folder containing the `strings.xml` file for each language
   
   > :100: [here](https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-13.0.0_r41/core/res/res/values/locale_config.xml) is a list of all the supported language tags as of Android 13
 
