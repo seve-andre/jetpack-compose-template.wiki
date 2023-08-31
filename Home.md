@@ -53,7 +53,7 @@ Assuming:
 - in [Theme.kt](https://github.com/seve-andre/android-jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/appname/ui/theme/Theme.kt):
   ```kotlin
     // BEFORE
-    fun AppTheme()
+    fun AppNameTheme()
     
     // AFTER
     fun TodoTheme()
