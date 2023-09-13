@@ -50,6 +50,22 @@ Assuming:
     android:name=".TodoApplication"
   ```
 
+- in [AppState.kt](https://github.com/seve-andre/android-jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/appname/ui/util/AppState.kt):
+  ```kotlin
+    // BEFORE
+    fun rememberAppState()
+    
+    // AFTER
+    fun rememberDimlightState()
+
+    // BEFORE
+    class AppState()
+
+    // AFTER
+    class DimlightState()
+  ```
+
+
 - in [Theme.kt](https://github.com/seve-andre/android-jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/appname/ui/theme/Theme.kt):
   ```kotlin
     // BEFORE
