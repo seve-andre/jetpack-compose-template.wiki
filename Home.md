@@ -53,10 +53,10 @@ Assuming:
 - in [Theme.kt](https://github.com/seve-andre/android-jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/appname/ui/theme/Theme.kt):
   ```kotlin
     // BEFORE
-    fun AppNameTheme()
+    fun AppMaterialTheme()
     
     // AFTER
-    fun TodoTheme()
+    fun TodoMaterialTheme()
   ```
 - rename [AppLanguage.kt](https://github.com/seve-andre/android-jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/appname/util/AppLanguage.kt) to `TodoLanguage.kt` and its sealed class:
   ```kotlin
