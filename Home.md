@@ -56,13 +56,13 @@ Assuming:
     fun rememberAppState()
     
     // AFTER
-    fun rememberDimlightState()
+    fun rememberTodoState()
 
     // BEFORE
     class AppState()
 
     // AFTER
-    class DimlightState()
+    class TodoState()
   ```
 
 
