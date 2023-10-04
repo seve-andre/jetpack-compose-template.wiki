@@ -56,13 +56,13 @@ Assuming:
     fun rememberAppState()
     
     // AFTER
-    fun rememberTodoState()
+    fun rememberTodoAppState()
 
     // BEFORE
     class AppState()
 
     // AFTER
-    class TodoState()
+    class TodoAppState()
   ```
 
 
