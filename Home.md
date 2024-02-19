@@ -24,15 +24,6 @@ Assuming:
     val packageName = "com.mitch.todo"
   ```
 
-- in [user_preferences.proto](https://github.com/seve-andre/android-jetpack-compose-template/blob/main/app/src/main/proto/user_preferences.proto):
-  ```proto
-    // BEFORE
-    option java_package = "com.mitch.appname";
-    
-    // AFTER
-    option java_package = "com.mitch.todo";
-  ```
-
 - rename [AppName.kt](https://github.com/seve-andre/android-jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/appname/AppName.kt) to `TodoApplication.kt` and its class:
   ```kotlin
     // BEFORE
@@ -50,7 +41,7 @@ Assuming:
     android:name=".TodoApplication"
   ```
 
-- in [AppState.kt](https://github.com/seve-andre/android-jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/appname/ui/util/AppState.kt):
+- in [AppState.kt](https://github.com/seve-andre/android-jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/appname/ui/AppState.kt):
   ```kotlin
     // BEFORE
     fun rememberAppState()
@@ -66,7 +57,7 @@ Assuming:
   ```
 
 
-- in [Theme.kt](https://github.com/seve-andre/android-jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/appname/ui/theme/Theme.kt):
+- in [Theme.kt](https://github.com/seve-andre/android-jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/appname/ui/designsystem/AppTheme.kt):
   ```kotlin
     // BEFORE
     fun AppMaterialTheme()
@@ -74,22 +65,22 @@ Assuming:
     // AFTER
     fun TodoMaterialTheme()
   ```
-- rename [AppLanguage.kt](https://github.com/seve-andre/android-jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/appname/util/AppLanguage.kt) to `TodoLanguage.kt` and its sealed class:
+- rename [AppLanguage.kt](https://github.com/seve-andre/android-jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/appname/domain/models/AppLanguage.kt) to `TodoLanguage.kt` and its sealed class:
   ```kotlin
     // BEFORE
-    sealed class AppLanguage()
+    enum class AppLanguage
     
     // AFTER
-    sealed class TodoLanguage()
+    enum class TodoLanguage
   ```
 
-- rename [AppTheme.kt](https://github.com/seve-andre/android-jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/appname/util/AppTheme.kt) to `TodoTheme.kt` and its sealed class:
+- rename [AppTheme.kt](https://github.com/seve-andre/android-jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/appname/domain/models/AppTheme.kt) to `TodoTheme.kt` and its sealed class:
   ```kotlin
     // BEFORE
-    sealed class AppTheme()
+    enum class AppTheme
     
     // AFTER
-    sealed class TodoTheme()
+    enum class TodoTheme
   ```
 
 - in [strings.xml](https://github.com/seve-andre/android-jetpack-compose-template/blob/main/app/src/main/res/values/strings.xml):
@@ -103,7 +94,7 @@ Assuming:
   > ⚠️ do this for every strings.xml file (i.e. for every app supported language)
 
 - app supported languages in:
-  - [AppLanguage.kt](https://github.com/seve-andre/android-jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/appname/util/AppLanguage.kt)
+  - [AppLanguage.kt](https://github.com/seve-andre/android-jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/appname/domain/models/AppLanguage.kt)
   
   > ⚠️ you must also create the `res/values-*language tag*` folder containing the `strings.xml` file for each language
   
@@ -149,4 +140,4 @@ Assuming:
 ## Next steps
 - `Make Project` to generate all the files needed to run the app
 - in [build.gradle.kts](https://github.com/seve-andre/android-jetpack-compose-template/blob/main/app/build.gradle.kts) remove `ignoreFailures = true` and fix the errors
-- run the app and you should see the Splashscreen followed by the [HomeScreen](https://github.com/seve-andre/android-jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/appname/ui/screen/home/HomeScreen.kt)
+- run the app and you should see the Splashscreen followed by the [HomeScreen](https://github.com/seve-andre/android-jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/appname/ui/screens/home/HomeScreen.kt)
