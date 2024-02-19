@@ -57,7 +57,7 @@ Assuming:
   ```
 
 
-- in [Theme.kt](https://github.com/seve-andre/android-jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/appname/ui/designsystem/AppTheme.kt):
+- in [AppTheme.kt](https://github.com/seve-andre/android-jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/appname/ui/designsystem/AppTheme.kt):
   ```kotlin
     // BEFORE
     fun AppMaterialTheme()
