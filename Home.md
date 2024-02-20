@@ -65,7 +65,7 @@ Assuming:
     // AFTER
     fun TodoMaterialTheme()
   ```
-- rename [AppLanguage.kt](https://github.com/seve-andre/android-jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/appname/domain/models/AppLanguage.kt) to `TodoLanguage.kt` and its sealed class:
+- rename [AppLanguage.kt](https://github.com/seve-andre/android-jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/appname/domain/models/AppLanguage.kt) to `TodoLanguage.kt` and its enum class:
   ```kotlin
     // BEFORE
     enum class AppLanguage
@@ -74,7 +74,7 @@ Assuming:
     enum class TodoLanguage
   ```
 
-- rename [AppTheme.kt](https://github.com/seve-andre/android-jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/appname/domain/models/AppTheme.kt) to `TodoTheme.kt` and its sealed class:
+- rename [AppTheme.kt](https://github.com/seve-andre/android-jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/appname/domain/models/AppTheme.kt) to `TodoTheme.kt` and its enum class:
   ```kotlin
     // BEFORE
     enum class AppTheme
