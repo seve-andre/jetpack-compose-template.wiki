@@ -139,5 +139,4 @@ Assuming:
 
 ## Next steps
 - `Make Project` to generate all the files needed to run the app
-- in [build.gradle.kts](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/build.gradle.kts) remove `ignoreFailures = true` and fix the errors
 - run the app and you should see the Splashscreen followed by the [HomeScreen](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/appname/ui/screens/home/HomeScreen.kt)
