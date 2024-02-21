@@ -4,7 +4,7 @@ Assuming:
 2. app name = `Todo`
 
 ## What to edit
-- in [settings.gradle.kts](https://github.com/seve-andre/android-jetpack-compose-template/blob/main/settings.gradle.kts):
+- in [settings.gradle.kts](https://github.com/seve-andre/jetpack-compose-template/blob/main/settings.gradle.kts):
   ```gradle.kts
     // BEFORE
     rootProject.name = "appname"
@@ -15,7 +15,7 @@ Assuming:
 
 - package name from `com.mitch.appname` to `com.mitch.todo` [see how](https://stackoverflow.com/a/29092698/15696479)
 
-- in [app build.gradle.kts](https://github.com/seve-andre/android-jetpack-compose-template/blob/main/app/build.gradle.kts):
+- in [app build.gradle.kts](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/build.gradle.kts):
   ```kotlin
     // BEFORE
     val packageName = "com.mitch.appname"
@@ -24,7 +24,7 @@ Assuming:
     val packageName = "com.mitch.todo"
   ```
 
-- rename [AppName.kt](https://github.com/seve-andre/android-jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/appname/AppName.kt) to `TodoApplication.kt` and its class:
+- rename [AppName.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/appname/AppName.kt) to `TodoApplication.kt` and its class:
   ```kotlin
     // BEFORE
     class AppName : Application()
@@ -32,7 +32,7 @@ Assuming:
     // AFTER
     class TodoApplication : Application()
   ```
-- in [AndroidManifest.xml](https://github.com/seve-andre/android-jetpack-compose-template/blob/main/app/src/main/AndroidManifest.xml):
+- in [AndroidManifest.xml](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/AndroidManifest.xml):
   ```xml
     <!-- BEFORE -->
     android:name=".AppName"
@@ -41,7 +41,7 @@ Assuming:
     android:name=".TodoApplication"
   ```
 
-- in [AppState.kt](https://github.com/seve-andre/android-jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/appname/ui/AppState.kt):
+- in [AppState.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/appname/ui/AppState.kt):
   ```kotlin
     // BEFORE
     fun rememberAppState()
@@ -57,7 +57,7 @@ Assuming:
   ```
 
 
-- in [AppTheme.kt](https://github.com/seve-andre/android-jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/appname/ui/designsystem/AppTheme.kt):
+- in [AppTheme.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/appname/ui/designsystem/AppTheme.kt):
   ```kotlin
     // BEFORE
     fun AppMaterialTheme()
@@ -65,7 +65,7 @@ Assuming:
     // AFTER
     fun TodoMaterialTheme()
   ```
-- rename [AppLanguage.kt](https://github.com/seve-andre/android-jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/appname/domain/models/AppLanguage.kt) to `TodoLanguage.kt` and its enum class:
+- rename [AppLanguage.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/appname/domain/models/AppLanguage.kt) to `TodoLanguage.kt` and its enum class:
   ```kotlin
     // BEFORE
     enum class AppLanguage
@@ -74,7 +74,7 @@ Assuming:
     enum class TodoLanguage
   ```
 
-- rename [AppTheme.kt](https://github.com/seve-andre/android-jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/appname/domain/models/AppTheme.kt) to `TodoTheme.kt` and its enum class:
+- rename [AppTheme.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/appname/domain/models/AppTheme.kt) to `TodoTheme.kt` and its enum class:
   ```kotlin
     // BEFORE
     enum class AppTheme
@@ -83,7 +83,7 @@ Assuming:
     enum class TodoTheme
   ```
 
-- in [strings.xml](https://github.com/seve-andre/android-jetpack-compose-template/blob/main/app/src/main/res/values/strings.xml):
+- in [strings.xml](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/res/values/strings.xml):
   ```xml
     <!-- BEFORE -->
     <string name="app_name">template</string>
@@ -94,13 +94,13 @@ Assuming:
   > ⚠️ do this for every strings.xml file (i.e. for every app supported language)
 
 - app supported languages in:
-  - [AppLanguage.kt](https://github.com/seve-andre/android-jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/appname/domain/models/AppLanguage.kt)
+  - [AppLanguage.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/appname/domain/models/AppLanguage.kt)
   
   > ⚠️ you must also create the `res/values-*language tag*` folder containing the `strings.xml` file for each language
   
   > :100: [here](https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/core/res/res/values/locale_config.xml) is a list of all the supported language tags
 
-- rename [AppDatabase.kt](https://github.com/seve-andre/android-jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/appname/data/local/db/AppDatabase.kt) to `TodoDatabase.kt` and its abstract class:
+- rename [AppDatabase.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/appname/data/local/db/AppDatabase.kt) to `TodoDatabase.kt` and its abstract class:
   ```kotlin
     // BEFORE
     abstract class AppDatabase : RoomDatabase() {
@@ -111,7 +111,7 @@ Assuming:
     }
   ```
 
-- in [DatabaseModule.kt](https://github.com/seve-andre/android-jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/appname/di/DatabaseModule.kt):
+- in [DatabaseModule.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/appname/di/DatabaseModule.kt):
   ```kotlin
     // BEFORE
     fun providesAppDatabase(@ApplicationContext appContext: Context): AppDatabase {
@@ -133,11 +133,11 @@ Assuming:
   
   ```
 
-- to change formatting rules, edit [detekt.yml](https://github.com/seve-andre/android-jetpack-compose-template/blob/main/app/config/detekt/detekt.yml)
+- to change formatting rules, edit [detekt.yml](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/config/detekt/detekt.yml)
 
-- to change versions, dependencies and plugins, edit [this file](https://github.com/seve-andre/android-jetpack-compose-template/blob/main/gradle/libs.versions.toml)
+- to change versions, dependencies and plugins, edit [this file](https://github.com/seve-andre/jetpack-compose-template/blob/main/gradle/libs.versions.toml)
 
 ## Next steps
 - `Make Project` to generate all the files needed to run the app
-- in [build.gradle.kts](https://github.com/seve-andre/android-jetpack-compose-template/blob/main/app/build.gradle.kts) remove `ignoreFailures = true` and fix the errors
-- run the app and you should see the Splashscreen followed by the [HomeScreen](https://github.com/seve-andre/android-jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/appname/ui/screens/home/HomeScreen.kt)
+- in [build.gradle.kts](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/build.gradle.kts) remove `ignoreFailures = true` and fix the errors
+- run the app and you should see the Splashscreen followed by the [HomeScreen](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/appname/ui/screens/home/HomeScreen.kt)
