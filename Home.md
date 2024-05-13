@@ -41,7 +41,7 @@ Assuming:
     android:name=".TodoApplication"
   ```
 
-- in [TemplateState.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/template/ui/TemplateState.kt):
+- in [TemplateAppState.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/template/ui/TemplateAppState.kt):
   ```kotlin
     // BEFORE
     fun rememberTemplateAppState()
