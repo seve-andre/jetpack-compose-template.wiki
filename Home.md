@@ -24,7 +24,7 @@ Assuming:
     val packageName = "com.mitch.todo"
   ```
 
-- rename [AppName.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/template/TemplateApplication.kt) to `TodoApplication.kt` and its class:
+- rename [TemplateApplication.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/template/TemplateApplication.kt) to `TodoApplication.kt` and its class:
   ```kotlin
     // BEFORE
     class TemplateApplication : Application()
@@ -41,23 +41,23 @@ Assuming:
     android:name=".TodoApplication"
   ```
 
-- in [AppState.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/template/ui/TemplateState.kt):
+- in [TemplateState.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/template/ui/TemplateState.kt):
   ```kotlin
     // BEFORE
-    fun rememberTemplateState()
+    fun rememberTemplateAppState()
     
     // AFTER
     fun rememberTodoAppState()
 
     // BEFORE
-    class TemplateState()
+    class TemplateAppState()
 
     // AFTER
     class TodoAppState()
   ```
 
 
-- in [TemplateMaterialTheme.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/appname/ui/designsystem/TemplateMaterialTheme.kt):
+- in [TemplateMaterialTheme.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/template/ui/designsystem/TemplateMaterialTheme.kt):
   ```kotlin
     // BEFORE
     fun TemplateMaterialTheme()
@@ -100,7 +100,7 @@ Assuming:
   
   > :100: [here](https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/core/res/res/values/locale_config.xml) is a list of all the supported language tags
 
-- rename [TemplateDatabase.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/template/data/AppDatabase.kt) to `TodoDatabase.kt` and its abstract class:
+- rename [TemplateDatabase.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/template/data/TemplateDatabase.kt) to `TodoDatabase.kt` and its abstract class:
   ```kotlin
     // BEFORE
     abstract class TemplateDatabase : RoomDatabase() {
