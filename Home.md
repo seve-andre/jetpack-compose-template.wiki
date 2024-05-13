@@ -19,9 +19,13 @@ Assuming:
   ```kotlin
     // BEFORE
     val packageName = "com.mitch.template"
+    enum class TemplateFlavorDimension
+    enum class TemplateFlavor(val dimension: TemplateFlavorDimension...
 
     // AFTER
     val packageName = "com.mitch.todo"
+    enum class TodoFlavorDimension
+    enum class TodoFlavor(val dimension: TodoFlavorDimension...
   ```
 
 - rename [TemplateApplication.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/template/TemplateApplication.kt) to `TodoApplication.kt` and its class:
@@ -32,6 +36,7 @@ Assuming:
     // AFTER
     class TodoApplication : Application()
   ```
+
 - in [AndroidManifest.xml](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/AndroidManifest.xml):
   ```xml
     <!-- BEFORE -->
@@ -56,7 +61,6 @@ Assuming:
     class TodoAppState()
   ```
 
-
 - in [TemplateMaterialTheme.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/template/ui/designsystem/TemplateMaterialTheme.kt):
   ```kotlin
     // BEFORE
@@ -65,6 +69,46 @@ Assuming:
     // AFTER
     fun TodoMaterialTheme()
   ```
+
+- rename [TemplateIcons.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/template/ui/designsystem/TemplateIcons.kt) to `TodoIcons.kt` and its object:
+  ```kotlin
+    // BEFORE
+    object TemplateIcons
+
+    // AFTER
+    object TodoIcons
+  ```
+
+- rename [TemplateNavigation.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/template/ui/navigation/TemplateNavigation.kt) to `TodoNavigation.kt` and its object:
+  ```kotlin
+    // BEFORE
+    object TemplateNavigation
+
+    // AFTER
+    object TodoNavigation
+  ```
+
+- rename [TemplateNavHost.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/template/ui/navigation/TemplateNavHost.kt) to `TodoNavHost.kt`, its @Composable and the start destination:
+  ```kotlin
+    // BEFORE
+    @Composable
+    fun TemplateNavHost
+
+    sealed interface TemplateStartDestination {
+        data class Screen(val screen: TemplateNavigation.Screen) : TemplateStartDestination
+        data class Graph(val graph: TemplateNavigation.Graph) : TemplateStartDestination
+    }
+
+    // AFTER
+    @Composable
+    fun TodoNavHost
+
+    sealed interface TodoStartDestination {
+        data class Screen(val screen: TodoNavigation.Screen) : TodoStartDestination
+        data class Graph(val graph: TodoNavigation.Graph) : TodoStartDestination
+    }
+  ```
+
 - rename [TemplateLanguage.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/template/domain/models/TemplateLanguage.kt) to `TodoLanguage.kt` and its enum class:
   ```kotlin
     // BEFORE
@@ -132,6 +176,8 @@ Assuming:
     }
   
   ```
+
+- update all references of "template/Template" inside [ui/designsystem/snackbars](https://github.com/seve-andre/jetpack-compose-template/tree/main/app/src/main/kotlin/com/mitch/template/ui/designsystem/components/snackbars) to "todo/Todo"
 
 - to change formatting rules, edit [detekt.yml](https://github.com/seve-andre/jetpack-compose-template/blob/main/config/detekt/detekt.yml)
 
