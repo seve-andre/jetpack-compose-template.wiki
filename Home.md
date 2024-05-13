@@ -100,7 +100,7 @@ Assuming:
   
   > :100: [here](https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/core/res/res/values/locale_config.xml) is a list of all the supported language tags
 
-- rename [AppDatabase.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/appname/core/db/AppDatabase.kt) to `TodoDatabase.kt` and its abstract class:
+- rename [AppDatabase.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/appname/data/AppDatabase.kt) to `TodoDatabase.kt` and its abstract class:
   ```kotlin
     // BEFORE
     abstract class AppDatabase : RoomDatabase() {
