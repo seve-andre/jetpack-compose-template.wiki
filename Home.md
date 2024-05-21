@@ -46,7 +46,7 @@ Assuming:
     android:name=".TodoApplication"
   ```
 
-- in [TemplateAppState.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/template/ui/TemplateAppState.kt):
+- rename [TemplateAppState.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/template/ui/TemplateAppState.kt) and its function and class:
   ```kotlin
     // BEFORE
     fun rememberTemplateAppState()
@@ -61,14 +61,49 @@ Assuming:
     class TodoAppState()
   ```
 
-- in [TemplateMaterialTheme.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/template/ui/designsystem/TemplateMaterialTheme.kt):
+- rename [TemplateMaterialTheme.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/template/ui/designsystem/TemplateMaterialTheme.kt) to `TodoMaterialTheme.kt` and its function and design system helper:
   ```kotlin
     // BEFORE
+    typealias TemplateDesignSystem = MaterialTheme
     fun TemplateMaterialTheme()
     
     // AFTER
+    typealias TodoDesignSystem = MaterialTheme
     fun TodoMaterialTheme()
   ```
+> [!WARNING]
+> use TodoDesignSystem everywhere instead of MaterialTheme and apply the next steps to enforce this pattern.
+
+- in [detekt.yml](https://github.com/seve-andre/jetpack-compose-template/blob/main/config/detekt/detekt.yml), search for `ForbiddenImport` and do the following to forbid MaterialTheme import in all files, except one:
+  ```kotlin
+    // BEFORE
+    ForbiddenImport:
+      active: true
+      imports:
+        - reason: "Use: com.mitch.template.ui.designsystem.TemplateDesignSystem - not using project-defined Design System helper"
+          value: "androidx.compose.material3.MaterialTheme"
+      excludes: [ '**/main/kotlin/com/mitch/template/ui/designsystem/TemplateMaterialTheme.kt' ]
+      forbiddenPatterns: ''
+
+    // AFTER
+    ForbiddenImport:
+      active: true
+      imports:
+        - reason: "Use: com.mitch.todo.ui.designsystem.TodoDesignSystem - not using project-defined Design System helper"
+          value: "androidx.compose.material3.MaterialTheme"
+      excludes: [ '**/main/kotlin/com/mitch/todo/ui/designsystem/TodoMaterialTheme.kt' ]
+      forbiddenPatterns: ''
+  ```
+
+- regenerate the [baseline.yml](https://github.com/seve-andre/jetpack-compose-template/blob/main/config/detekt/baseline.yml) with the `./gradlew detektBaseline` command in terminal and remove the old references to "Template"
+
+- go to `Settings` ➡️ `Appearance & Behavior` ➡️ `Scopes`, click on the ➕ button ➡️ `Local`, name it `Design System scope` and inside pattern put this `!file[todo.app.main]:kotlin/com/mitch/todo/ui/designsystem/TodoMaterialTheme.kt` and click `Apply`
+
+- stay in `Settings` and go to `Editor` ➡️ `Inspections`, click on the ➕ button ➡️ `Add Structural Replace Inspection...`:
+  - in `Search template` put `MaterialTheme`
+  - in `Replace template` put `com.mitch.todo.ui.designsystem.TodoDesignSystem` and tick both `Shorten fully qualified names` and `Reformat`
+  - apply `Design system scope` clicking on ➕ button under Scope and apply the severity you want
+  - if everything is correct, you shouldn't see any errors inside `TodoMaterialTheme.kt`
 
 - rename [TemplateIcons.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/template/ui/designsystem/TemplateIcons.kt) to `TodoIcons.kt` and its object:
   ```kotlin
@@ -79,13 +114,13 @@ Assuming:
     object TodoIcons
   ```
 
-- rename [TemplateNavigation.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/template/ui/navigation/TemplateNavigation.kt) to `TodoNavigation.kt` and its object:
+- rename [TemplateDestinations.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/template/ui/navigation/TemplateDestinations.kt) to `TodoDestinations.kt` and its object:
   ```kotlin
     // BEFORE
-    object TemplateNavigation
+    object TemplateDestinations
 
     // AFTER
-    object TodoNavigation
+    object TodoDestinations
   ```
 
 - rename [TemplateNavHost.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/template/ui/navigation/TemplateNavHost.kt) to `TodoNavHost.kt`, its @Composable and the start destination:
@@ -136,6 +171,11 @@ Assuming:
     <string name="app_name">Todo</string>
   ```
   > ⚠️ do this for every strings.xml file (i.e. for every app supported language)
+
+- in [themes.xml](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/res/values/themes.xml) rename:
+  - `NightAdjusted.Theme.Template` ➡️ `NightAdjusted.Theme.Todo`
+  - `Theme.Template` ➡️ `Theme.Todo`
+  - `Theme.Template.Splash` ➡️ `Theme.Todo.Splash`
 
 - app supported languages in:
   - [TemplateLanguage.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/template/domain/models/TemplateLanguage.kt)
