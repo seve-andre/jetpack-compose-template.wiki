@@ -72,7 +72,7 @@ Assuming:
     fun TodoMaterialTheme()
   ```
 > [!WARNING]
-> use TodoDesignSystem everywhere instead of MaterialTheme and apply the next steps to enforce this pattern.
+> use `TodoDesignSystem` everywhere instead of MaterialTheme and apply the next steps to enforce this pattern.
 
 - in [detekt.yml](https://github.com/seve-andre/jetpack-compose-template/blob/main/config/detekt/detekt.yml), search for `ForbiddenImport` and do the following to forbid MaterialTheme import in all files, except one:
   ```kotlin
@@ -102,7 +102,7 @@ Assuming:
 - stay in `Settings` and go to `Editor` ➡️ `Inspections`, click on the ➕ button ➡️ `Add Structural Replace Inspection...`:
   - in `Search template` put `MaterialTheme`
   - in `Replace template` put `com.mitch.todo.ui.designsystem.TodoDesignSystem` and tick both `Shorten fully qualified names` and `Reformat`
-  - apply `Design system scope` clicking on ➕ button under Scope and apply the severity you want
+  - apply `Design system scope` clicking on ➕ button under Scope and select the desired severity level
   - if everything is correct, you shouldn't see any errors inside `TodoMaterialTheme.kt`
 
 - rename [TemplateIcons.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/template/ui/designsystem/TemplateIcons.kt) to `TodoIcons.kt` and its object:
