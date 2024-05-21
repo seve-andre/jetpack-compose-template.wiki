@@ -95,7 +95,7 @@ Assuming:
       forbiddenPatterns: ''
   ```
 
-- regenerate the [baseline.yml](https://github.com/seve-andre/jetpack-compose-template/blob/main/config/detekt/baseline.yml) with the `./gradlew detektBaseline` command in terminal and remove the old references to "Template"
+- regenerate the [baseline.xml](https://github.com/seve-andre/jetpack-compose-template/blob/main/config/detekt/baseline.xml) with the `./gradlew detektBaseline` command in terminal and remove the old references to "Template"
 
 - go to `Settings` ➡️ `Appearance & Behavior` ➡️ `Scopes`, click on the ➕ button ➡️ `Local`, name it `Design System scope` and inside pattern put this `!file[todo.app.main]:kotlin/com/mitch/todo/ui/designsystem/TodoMaterialTheme.kt` and click `Apply`
 
