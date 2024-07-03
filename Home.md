@@ -61,15 +61,15 @@ Assuming:
     class TodoAppState()
   ```
 
-- rename [TemplateMaterialTheme.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/template/ui/designsystem/TemplateMaterialTheme.kt) to `TodoMaterialTheme.kt` and its function and design system helper:
+- rename [TemplateTheme.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/template/ui/designsystem/TemplateTheme.kt) to `TodoTheme.kt` and its function and design system helper:
   ```kotlin
     // BEFORE
     typealias TemplateDesignSystem = MaterialTheme
-    fun TemplateMaterialTheme()
+    fun TemplateTheme()
     
     // AFTER
     typealias TodoDesignSystem = MaterialTheme
-    fun TodoMaterialTheme()
+    fun TodoTheme()
   ```
 > [!WARNING]
 > use `TodoDesignSystem` everywhere instead of MaterialTheme and apply the next steps to enforce this pattern.
@@ -82,7 +82,7 @@ Assuming:
       imports:
         - reason: "Use: com.mitch.template.ui.designsystem.TemplateDesignSystem - not using project-defined Design System helper"
           value: "androidx.compose.material3.MaterialTheme"
-      excludes: [ '**/main/kotlin/com/mitch/template/ui/designsystem/TemplateMaterialTheme.kt' ]
+      excludes: [ '**/main/kotlin/com/mitch/template/ui/designsystem/TemplateTheme.kt' ]
       forbiddenPatterns: ''
 
     // AFTER
@@ -91,19 +91,19 @@ Assuming:
       imports:
         - reason: "Use: com.mitch.todo.ui.designsystem.TodoDesignSystem - not using project-defined Design System helper"
           value: "androidx.compose.material3.MaterialTheme"
-      excludes: [ '**/main/kotlin/com/mitch/todo/ui/designsystem/TodoMaterialTheme.kt' ]
+      excludes: [ '**/main/kotlin/com/mitch/todo/ui/designsystem/TodoTheme.kt' ]
       forbiddenPatterns: ''
   ```
 
 - regenerate the [baseline.xml](https://github.com/seve-andre/jetpack-compose-template/blob/main/config/detekt/baseline.xml) with the `./gradlew detektBaseline` command in terminal and remove the old references to "Template"
 
-- go to `Settings` ➡️ `Appearance & Behavior` ➡️ `Scopes`, click on the ➕ button ➡️ `Local`, name it `Design System scope` and inside pattern put this `!file[todo.app.main]:kotlin/com/mitch/todo/ui/designsystem/TodoMaterialTheme.kt` and click `Apply`
+- go to `Settings` ➡️ `Appearance & Behavior` ➡️ `Scopes`, click on the ➕ button ➡️ `Local`, name it `Design System scope` and inside pattern put this `!file[todo.app.main]:kotlin/com/mitch/todo/ui/designsystem/TodoTheme.kt` and click `Apply`
 
 - stay in `Settings` and go to `Editor` ➡️ `Inspections`, click on the ➕ button ➡️ `Add Structural Replace Inspection...`:
   - in `Search template` put `MaterialTheme`
   - in `Replace template` put `com.mitch.todo.ui.designsystem.TodoDesignSystem` and tick both `Shorten fully qualified names` and `Reformat`
   - apply `Design system scope` clicking on ➕ button under Scope and select the desired severity level
-  - if everything is correct, you shouldn't see any errors inside `TodoMaterialTheme.kt`
+  - if everything is correct, you shouldn't see any errors inside `TodoTheme.kt`
 
 - rename [TemplateIcons.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/template/ui/designsystem/TemplateIcons.kt) to `TodoIcons.kt` and its object:
   ```kotlin
@@ -144,22 +144,22 @@ Assuming:
     }
   ```
 
-- rename [TemplateLanguage.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/template/domain/models/TemplateLanguage.kt) to `TodoLanguage.kt` and its enum class:
+- rename [TemplateLanguageConfig.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/template/domain/models/TemplateLanguageConfig.kt) to `TodoLanguageConfig.kt` and its enum class:
   ```kotlin
     // BEFORE
-    enum class TemplateLanguage
+    enum class TemplateLanguageConfig
     
     // AFTER
-    enum class TodoLanguage
+    enum class TodoLanguageConfig
   ```
 
-- rename [TemplateTheme.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/template/domain/models/TemplateTheme.kt) to `TodoTheme.kt` and its enum class:
+- rename [TemplateThemeConfig.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/template/domain/models/TemplateThemeConfig.kt) to `TodoThemeConfig.kt` and its enum class:
   ```kotlin
     // BEFORE
-    enum class TemplateTheme
+    enum class TemplateThemeConfig
     
     // AFTER
-    enum class TodoTheme
+    enum class TodoThemeConfig
   ```
 
 - in [strings.xml](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/res/values/strings.xml):
@@ -178,7 +178,7 @@ Assuming:
   - `Theme.Template.Splash` ➡️ `Theme.Todo.Splash`
 
 - app supported languages in:
-  - [TemplateLanguage.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/template/domain/models/TemplateLanguage.kt)
+  - [TemplateLanguageConfig.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/template/domain/models/TemplateLanguageConfig.kt)
   
   > ⚠️ you must also create the `res/values-*language tag*` folder containing the `strings.xml` file for each language
   
