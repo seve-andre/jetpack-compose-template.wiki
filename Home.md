@@ -4,6 +4,8 @@ Assuming:
 2. app name = `Todo`
 
 ## What to edit
+- in the same directory as `settings.gradle.kts`, create a file named **`secrets.properties`**. This file is intended to store private keys, allowing you to use them in your code without committing them to version control. For more information, refer to https://github.com/google/secrets-gradle-plugin
+
 - in [settings.gradle.kts](https://github.com/seve-andre/jetpack-compose-template/blob/main/settings.gradle.kts):
   ```gradle.kts
     // BEFORE
