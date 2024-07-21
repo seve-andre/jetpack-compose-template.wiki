@@ -76,37 +76,6 @@ Assuming:
 > [!WARNING]
 > use `TodoDesignSystem` everywhere instead of MaterialTheme and apply the next steps to enforce this pattern.
 
-- in [detekt.yml](https://github.com/seve-andre/jetpack-compose-template/blob/main/config/detekt/detekt.yml), search for `ForbiddenImport` and do the following to forbid MaterialTheme import in all files, except one:
-  ```kotlin
-    // BEFORE
-    ForbiddenImport:
-      active: true
-      imports:
-        - reason: "Use: com.mitch.template.ui.designsystem.TemplateDesignSystem - not using project-defined Design System helper"
-          value: "androidx.compose.material3.MaterialTheme"
-      excludes: [ '**/main/kotlin/com/mitch/template/ui/designsystem/TemplateTheme.kt' ]
-      forbiddenPatterns: ''
-
-    // AFTER
-    ForbiddenImport:
-      active: true
-      imports:
-        - reason: "Use: com.mitch.todo.ui.designsystem.TodoDesignSystem - not using project-defined Design System helper"
-          value: "androidx.compose.material3.MaterialTheme"
-      excludes: [ '**/main/kotlin/com/mitch/todo/ui/designsystem/TodoTheme.kt' ]
-      forbiddenPatterns: ''
-  ```
-
-- regenerate the [baseline.xml](https://github.com/seve-andre/jetpack-compose-template/blob/main/config/detekt/baseline.xml) with the `./gradlew detektBaseline` command in terminal and remove the old references to "Template"
-
-- go to `Settings` ➡️ `Appearance & Behavior` ➡️ `Scopes`, click on the ➕ button ➡️ `Local`, name it `Design System scope` and inside pattern put this `!file[todo.app.main]:kotlin/com/mitch/todo/ui/designsystem/TodoTheme.kt` and click `Apply`
-
-- stay in `Settings` and go to `Editor` ➡️ `Inspections`, click on the ➕ button ➡️ `Add Structural Replace Inspection...`:
-  - in `Search template` put `MaterialTheme`
-  - in `Replace template` put `com.mitch.todo.ui.designsystem.TodoDesignSystem` and tick both `Shorten fully qualified names` and `Reformat`
-  - apply `Design system scope` clicking on ➕ button under Scope and select the desired severity level
-  - if everything is correct, you shouldn't see any errors inside `TodoTheme.kt`
-
 - rename [TemplateIcons.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/template/ui/designsystem/TemplateIcons.kt) to `TodoIcons.kt` and its object:
   ```kotlin
     // BEFORE
