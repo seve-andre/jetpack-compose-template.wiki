@@ -212,5 +212,6 @@ Assuming:
 - to change versions, dependencies and plugins, edit [this file](https://github.com/seve-andre/jetpack-compose-template/blob/main/gradle/libs.versions.toml)
 
 ## Next steps
+- delete the old `build` folders inside all modules
 - `Make Project` to generate all the files needed to run the app
 - run the app and you should see the Splashscreen followed by the [HomeScreen](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/template/ui/screens/home/HomeScreen.kt)
