@@ -211,6 +211,95 @@ Assuming:
 
 - to change versions, dependencies and plugins, edit [this file](https://github.com/seve-andre/jetpack-compose-template/blob/main/gradle/libs.versions.toml)
 
+## Lint
+- rename [TemplateIssueRegistry](https://github.com/seve-andre/jetpack-compose-template/blob/main/lint/src/main/kotlin/com/mitch/template/lint/TemplateIssueRegistry.kt) to `TodoIssueRegistry.kt` and update vendor info.
+
+- in [com.android.tools.lint.client.api.IssueRegistry](https://github.com/seve-andre/jetpack-compose-template/blob/main/lint/src/main/resources/META-INF/services/com.android.tools.lint.client.api.IssueRegistry) update issue registry package.
+  ```
+  // BEFORE
+  com.mitch.template.lint.TemplateIssueRegistry
+
+  // AFTER
+  com.mitch.todo.lint.TodoIssueRegistry
+  ```
+
+- in [DesignSystemDetector](https://github.com/seve-andre/jetpack-compose-template/blob/main/lint/src/main/kotlin/com/mitch/template/lint/compose/designsystem/DesignSystemDetector.kt) update replaces:
+  ```kotlin
+  // BEFORE
+  Reportable(
+      wrongName = "MaterialTheme",
+      correctName = "TemplateTheme",
+      fix = Fix(fileExceptions = listOf(FileName.of("TemplateTheme"))) {
+          it.replace()
+              .text("MaterialTheme")
+              .with("com.mitch.template.ui.designsystem.TemplateTheme")
+              .shortenNames()
+              .build()
+      }
+  )
+
+  Reportable(
+      wrongName = "Icons",
+      correctName = "TemplateIcons",
+      fix = Fix(fileExceptions = listOf(FileName.of("TemplateIcons"))) {
+          it.replace()
+              .text("Icons")
+              .with("com.mitch.template.ui.designsystem.TemplateIcons")
+              .shortenNames()
+              .build()
+      }
+  )
+
+  Reportable(
+      wrongName = "MaterialTheme",
+      correctName = "TemplateDesignSystem",
+      fix = Fix(fileExceptions = listOf(FileName.of("TemplateTheme"))) {
+          it.replace()
+              .text("MaterialTheme")
+              .with("com.mitch.template.ui.designsystem.TemplateDesignSystem")
+              .shortenNames()
+              .build()
+      }
+  )
+
+  // AFTER
+  Reportable(
+      wrongName = "MaterialTheme",
+      correctName = "TodoTheme",
+      fix = Fix(fileExceptions = listOf(FileName.of("TodoTheme"))) {
+          it.replace()
+              .text("MaterialTheme")
+              .with("com.mitch.todo.ui.designsystem.TodoTheme")
+              .shortenNames()
+              .build()
+      }
+  )
+
+  Reportable(
+      wrongName = "Icons",
+      correctName = "TodoIcons",
+      fix = Fix(fileExceptions = listOf(FileName.of("TodoIcons"))) {
+          it.replace()
+              .text("Icons")
+              .with("com.mitch.todo.ui.designsystem.TodoIcons")
+              .shortenNames()
+              .build()
+      }
+  )
+
+  Reportable(
+      wrongName = "MaterialTheme",
+      correctName = "TodoDesignSystem",
+      fix = Fix(fileExceptions = listOf(FileName.of("TodoTheme"))) {
+          it.replace()
+              .text("MaterialTheme")
+              .with("com.mitch.todo.ui.designsystem.TodoDesignSystem")
+              .shortenNames()
+              .build()
+      }
+  )
+  ```
+
 ## Next steps
 - delete the old `build` folders inside all modules
 - `Make Project` to generate all the files needed to run the app
