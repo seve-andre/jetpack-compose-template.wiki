@@ -188,6 +188,23 @@ Assuming:
   
   ```
 
+- in [DispatchersModule.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/template/di/DispatchersModule.kt):
+  ```kotlin
+  // BEFORE
+  annotation class Dispatcher(val dispatcher: TemplateDispatcher)
+
+  enum class TemplateDispatcher {
+      Default, Io
+  }
+
+  // AFTER
+  annotation class Dispatcher(val dispatcher: TodoDispatcher)
+
+  enum class TodoDispatcher {
+      Default, Io
+  }
+  ```
+
 - update all references of "template/Template" inside [ui/designsystem/snackbars](https://github.com/seve-andre/jetpack-compose-template/tree/main/app/src/main/kotlin/com/mitch/template/ui/designsystem/components/snackbars) to "todo/Todo"
 
 - to change formatting rules, edit [detekt.yml](https://github.com/seve-andre/jetpack-compose-template/blob/main/config/detekt/detekt.yml)
