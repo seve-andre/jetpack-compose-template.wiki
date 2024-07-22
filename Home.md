@@ -222,6 +222,15 @@ fun MyScreen() {
 - to change versions, dependencies and plugins, edit [this file](https://github.com/seve-andre/jetpack-compose-template/blob/main/gradle/libs.versions.toml)
 
 ## Lint
+- in [build.gradle.kts](https://github.com/seve-andre/jetpack-compose-template/blob/main/lint/build.gradle.kts), change the `Lint-Registry-v2` attribute:
+  ```kotlin
+  // BEFORE
+  attributes["Lint-Registry-v2"] = "com.mitch.template.lint.TemplateIssueRegistry"
+
+  // AFTER
+  attributes["Lint-Registry-v2"] = "com.mitch.todo.lint.TodoIssueRegistry"
+  ```
+
 - rename [TemplateIssueRegistry](https://github.com/seve-andre/jetpack-compose-template/blob/main/lint/src/main/kotlin/com/mitch/template/lint/TemplateIssueRegistry.kt) to `TodoIssueRegistry.kt` and update vendor info.
 
 - in [com.android.tools.lint.client.api.IssueRegistry](https://github.com/seve-andre/jetpack-compose-template/blob/main/lint/src/main/resources/META-INF/services/com.android.tools.lint.client.api.IssueRegistry) update issue registry package.
