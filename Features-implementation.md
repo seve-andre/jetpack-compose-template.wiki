@@ -12,6 +12,46 @@
 </details>
 
 <details>
+  <summary><strong>Encrypted DataStore</strong></summary>
+
+  1. Copy [KeyStoreManager.kt](https://github.com/seve-andre/android-utils/blob/main/app/src/main/kotlin/com/mitch/androidutils/utils/keystore/KeyStoreManager.kt)
+  2. Change the DataStore serializer, like this:
+    
+  ```kotlin
+  class UserPreferencesSerializer @Inject constructor(
+      @Dispatcher(Io) private val ioDispatcher: CoroutineDispatcher,
+      private val keyStoreManager: KeyStoreManager = KeyStoreManager("user_preferences")
+  ) : Serializer<UserPreferences> {
+      override val defaultValue: UserPreferences = UserPreferences()
+
+      override suspend fun readFrom(input: InputStream): UserPreferences {
+          // 1st change
+          val decryptedBytes = keyStoreManager.decrypt(input)
+          
+          return try {
+              withContext(ioDispatcher) {
+                  ProtoBuf.decodeFromByteArray<UserPreferences>(bytes = decryptedBytes)
+              }
+          } catch (exception: SerializationException) {
+              throw CorruptionException("Cannot read proto. $exception")
+          }
+      }
+
+      override suspend fun writeTo(t: UserPreferences, output: OutputStream) {
+          withContext(ioDispatcher) {
+              // 2nd change
+              keyStoreManager.encrypt(
+                  bytes = ProtoBuf.encodeToByteArray(t),
+                  outputStream = output
+              )
+          }
+      }
+  }
+  ```
+
+</details>
+
+<details>
   <summary><strong>Navigation arguments</strong></summary>
   <p>
   Since compose navigation v2.8.0, <a href="https://developer.android.com/guide/navigation/design/type-safety">typesafe navigation</a> has been implemented. To retrieve navigation arguments, there are 2 possibilities:
