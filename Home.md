@@ -83,34 +83,24 @@ Assuming:
     object TodoIcons
   ```
 
-- rename [TemplateDestinations.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/template/ui/navigation/TemplateDestinations.kt) to `TodoDestinations.kt` and its object:
+- rename [TemplateDestination.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/template/ui/navigation/TemplateDestination.kt) to `TodoDestination.kt` and its sealed interface:
   ```kotlin
     // BEFORE
-    object TemplateDestinations
+    sealed interface TemplateDestination
 
     // AFTER
-    object TodoDestinations
+    sealed interface TodoDestination
   ```
 
-- rename [TemplateNavHost.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/template/ui/navigation/TemplateNavHost.kt) to `TodoNavHost.kt`, its @Composable and the start destination:
+- rename [TemplateNavHost.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/template/ui/navigation/TemplateNavHost.kt) to `TodoNavHost.kt` and its @Composable:
   ```kotlin
     // BEFORE
     @Composable
     fun TemplateNavHost
 
-    sealed interface TemplateStartDestination {
-        data class Screen(val screen: TemplateNavigation.Screen) : TemplateStartDestination
-        data class Graph(val graph: TemplateNavigation.Graph) : TemplateStartDestination
-    }
-
     // AFTER
     @Composable
     fun TodoNavHost
-
-    sealed interface TodoStartDestination {
-        data class Screen(val screen: TodoNavigation.Screen) : TodoStartDestination
-        data class Graph(val graph: TodoNavigation.Graph) : TodoStartDestination
-    }
   ```
 
 - rename [TemplateLanguageConfig.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/template/domain/models/TemplateLanguageConfig.kt) to `TodoLanguageConfig.kt` and its enum class:
