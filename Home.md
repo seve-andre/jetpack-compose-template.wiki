@@ -154,21 +154,21 @@ Assuming:
     }
   ```
 
-- in [DatabaseModule.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/template/di/DatabaseModule.kt):
+- in [DefaultDependenciesProvider.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/template/di/DefaultDependenciesProvider.kt):
   ```kotlin
     // BEFORE
-    fun providesTemplateDatabase(@ApplicationContext appContext: Context): TemplateDatabase {
-        return Room.databaseBuilder(
-            appContext,
+    override val database: TemplateDatabase by lazy {
+        Room.databaseBuilder(
+            context,
             TemplateDatabase::class.java,
             "template.db"
         ).build()
     }
     
     // AFTER
-    fun providesTodoDatabase(@ApplicationContext appContext: Context): TodoDatabase {
-        return Room.databaseBuilder(
-            appContext,
+    override val database: TodoDatabase by lazy {
+        Room.databaseBuilder(
+            context,
             TodoDatabase::class.java,
             "todo.db"
         ).build()
@@ -176,36 +176,7 @@ Assuming:
   
   ```
 
-- in [DispatchersModule.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/template/di/DispatchersModule.kt):
-  ```kotlin
-  // BEFORE
-  annotation class Dispatcher(val dispatcher: TemplateDispatcher)
-
-  enum class TemplateDispatcher {
-      Default, Io
-  }
-
-  // AFTER
-  annotation class Dispatcher(val dispatcher: TodoDispatcher)
-
-  enum class TodoDispatcher {
-      Default, Io
-  }
-  ```
-
 - update all references of "template/Template" inside [ui/designsystem/snackbars](https://github.com/seve-andre/jetpack-compose-template/tree/main/app/src/main/kotlin/com/mitch/template/ui/designsystem/components/snackbars) to "todo/Todo" and inside [SnackbarManager.kt](https://github.com/seve-andre/jetpack-compose-template/tree/main/app/src/main/kotlin/com/mitch/template/ui/util/SnackbarManager.kt)
-```kotlin
-// how to show a snackbar
-@Composable
-fun MyScreen() {
-    LaunchedEffect(Unit) {
-        SnackbarManager.show(
-            visuals = TemplateSnackbarVisuals(message = "Welcome!"), 
-            onDismiss = { Timber.d("Dismissed!") }
-        )
-    }
-}
-```
 
 - to change formatting rules, edit [detekt.yml](https://github.com/seve-andre/jetpack-compose-template/blob/main/config/detekt/detekt.yml)
 
