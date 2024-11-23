@@ -131,7 +131,7 @@ Assuming:
     <!-- AFTER -->
     <string name="app_name">Todo</string>
   ```
-  > ⚠️ do this for every strings.xml file (i.e. for every app supported language)
+  > ⚠️ do this for every strings.xml file (i.e. for each app-supported language and build type)
 
 - in [themes.xml](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/res/values/themes.xml) rename:
   - `NightAdjusted.Theme.Template` ➡️ `NightAdjusted.Theme.Todo`
