@@ -178,7 +178,7 @@ Assuming:
   
   ```
 
-- update all references of "template/Template" inside [ui/designsystem/components/snackbars](https://github.com/seve-andre/jetpack-compose-template/tree/main/app/src/main/kotlin/com/mitch/template/ui/designsystem/components/snackbars) to "todo/Todo" and inside [SnackbarManager.kt](https://github.com/seve-andre/jetpack-compose-template/tree/main/app/src/main/kotlin/com/mitch/template/ui/util/SnackbarManager.kt)
+- update all references of "template/Template" inside [ui/designsystem/components/snackbars](https://github.com/seve-andre/jetpack-compose-template/tree/main/app/src/main/kotlin/com/mitch/template/ui/designsystem/components/snackbars) to "todo/Todo"
 
 - to change formatting rules, edit [detekt.yml](https://github.com/seve-andre/jetpack-compose-template/blob/main/config/detekt/detekt.yml)
 
