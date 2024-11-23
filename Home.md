@@ -19,11 +19,13 @@ Assuming:
   ```kotlin
     // BEFORE
     val packageName = "com.mitch.template"
+    enum class TemplateBuildType
     enum class TemplateFlavorDimension
     enum class TemplateFlavor(val dimension: TemplateFlavorDimension...
 
     // AFTER
     val packageName = "com.mitch.todo"
+    enum class TodoBuildType
     enum class TodoFlavorDimension
     enum class TodoFlavor(val dimension: TodoFlavorDimension...
   ```
