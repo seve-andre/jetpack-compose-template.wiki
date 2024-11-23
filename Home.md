@@ -133,17 +133,17 @@ Assuming:
   ```
   > ⚠️ do this for every strings.xml file (i.e. for each app-supported language and build type)
 
-- in [themes.xml](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/res/values/themes.xml) rename:
-  - `NightAdjusted.Theme.Template` ➡️ `NightAdjusted.Theme.Todo`
-  - `Theme.Template` ➡️ `Theme.Todo`
-  - `Theme.Template.Splash` ➡️ `Theme.Todo.Splash`
-
 - app supported languages in:
   - [TemplateLanguageConfig.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/template/domain/models/TemplateLanguageConfig.kt)
   
   > ⚠️ you must also create the `res/values-*language tag*` folder containing the `strings.xml` file for each language
   
   > :100: [here](https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/core/res/res/values/locale_config.xml) is a list of all the supported language tags
+
+- in [themes.xml](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/res/values/themes.xml) rename:
+  - `NightAdjusted.Theme.Template` ➡️ `NightAdjusted.Theme.Todo`
+  - `Theme.Template` ➡️ `Theme.Todo`
+  - `Theme.Template.Splash` ➡️ `Theme.Todo.Splash`
 
 - rename [TemplateDatabase.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/template/data/TemplateDatabase.kt) to `TodoDatabase.kt` and its abstract class:
   ```kotlin
