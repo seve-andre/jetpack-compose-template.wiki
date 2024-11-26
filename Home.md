@@ -105,22 +105,31 @@ Assuming:
     fun TodoNavHost
   ```
 
-- rename [TemplateLanguageConfig.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/template/domain/models/TemplateLanguageConfig.kt) to `TodoLanguageConfig.kt` and its enum class:
+- rename [TemplateLanguagePreference.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/template/domain/models/TemplateLanguagePreference.kt) to `TodoLanguagePreference.kt` and its enum class:
   ```kotlin
     // BEFORE
-    enum class TemplateLanguageConfig
+    enum class TemplateLanguagePreference
     
     // AFTER
-    enum class TodoLanguageConfig
+    enum class TodoLanguagePreference
   ```
 
-- rename [TemplateThemeConfig.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/template/domain/models/TemplateThemeConfig.kt) to `TodoThemeConfig.kt` and its enum class:
+- rename [TemplateThemePreference.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/template/domain/models/TemplateThemePreference.kt) to `TodoThemePreference.kt` and its enum class:
   ```kotlin
     // BEFORE
-    enum class TemplateThemeConfig
+    enum class TemplateThemePreference
     
     // AFTER
-    enum class TodoThemeConfig
+    enum class TodoThemePreference
+  ```
+
+- rename [TemplateUserPreferences.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/template/domain/models/TemplateUserPreferences.kt) to `TemplateUserPreferences.kt` and its data class:
+  ```kotlin
+    // BEFORE
+    data class TemplateUserPreferences
+    
+    // AFTER
+    data class TemplateUserPreferences
   ```
 
 - in [strings.xml](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/res/values/strings.xml):
