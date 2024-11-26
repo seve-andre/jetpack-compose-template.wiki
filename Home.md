@@ -143,7 +143,7 @@ Assuming:
   > ⚠️ do this for every strings.xml file (i.e. for each app-supported language and build type)
 
 - app supported languages in:
-  - [TemplateLanguageConfig.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/template/domain/models/TemplateLanguageConfig.kt)
+  - [TemplateLanguagePreference.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/template/domain/models/TemplateLanguagePreference.kt)
   
   > ⚠️ you must also create the `res/values-*language tag*` folder containing the `strings.xml` file for each language
   
