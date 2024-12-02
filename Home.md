@@ -105,6 +105,21 @@ Assuming:
     fun TodoNavHost
   ```
 
+- in [user_preferences.proto](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/proto/com/mitch/template/data/userprefs/user_preferences.proto):
+  ```kotlin
+    // BEFORE
+    option java_package = "com.mitch.template.data.userprefs";
+    ...
+    TemplateThemePreferenceProto theme = 1;
+    enum TemplateThemePreferenceProto ...
+
+    // AFTER
+    option java_package = "com.mitch.todo.data.userprefs";
+    ...
+    TodoThemePreferenceProto theme = 1;
+    enum TodoThemePreferenceProto ...
+  ```
+
 - rename [TemplateLanguagePreference.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/template/domain/models/TemplateLanguagePreference.kt) to `TodoLanguagePreference.kt` and its enum class:
   ```kotlin
     // BEFORE
