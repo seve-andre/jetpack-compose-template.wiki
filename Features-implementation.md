@@ -52,37 +52,6 @@
 </details>
 
 <details>
-  <summary><strong>Navigation arguments</strong></summary>
-  <p>
-  Since compose navigation v2.8.0, <a href="https://developer.android.com/guide/navigation/design/type-safety">typesafe navigation</a> has been implemented. To retrieve navigation arguments, there are 2 possibilities:
-    <ul>
-      <li><strong>backstackEntry.toRoute()</strong> like in <a href="https://developer.android.com/guide/navigation/design/type-safety#graph">this example</a></li>
-     <li><strong>savedStateHandle.toRoute()</strong> inside a ViewModel</li>
-    </ul>
-  </p>
-</details>
-
-<details>
-  <summary><strong>Get Activity inside @Composable</strong></summary>
-  
-  ```kotlin
-  @Composable
-  fun MyScreen() {
-      val context = LocalContext.current
-      val activity = context.findActivity()
-  }
-
-  private tailrec fun Context.findActivity(): Activity? {
-      return when (this) {
-          is Activity -> this
-          is ContextWrapper -> this.baseContext.findActivity()
-          else -> null
-      }
-  }
-  ```
-</details>
-
-<details>
   <summary><strong>Get app info</strong></summary>
   
   ```kotlin
@@ -218,10 +187,6 @@
 <details>
   <summary><strong>Open PlayStore app</strong></summary>
   <p>Get util functions from <a href="https://github.com/seve-andre/android-utils/blob/main/app/src/main/kotlin/com/mitch/androidutils/utils/playstore/PlayStore.kt">this link<a/> (omitted for brevity)</p>
-</details>
-
-<details>
-  <summary><strong>Open PlayStore app</strong></summary>
 </details>
 
 For more complicated features, see [here](https://github.com/seve-andre/jetpack-compose-template?tab=readme-ov-file#useful-features) or take a look at other util functions [here](https://github.com/seve-andre/android-utils/tree/main)
