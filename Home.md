@@ -85,24 +85,24 @@ Assuming:
     object TodoIcons
   ```
 
-- rename [TemplateDestination.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/template/ui/navigation/TemplateDestination.kt) to `TodoDestination.kt` and its sealed interface:
+- rename [TemplateNavKey.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/template/ui/navigation/TemplateNavKey.kt) to `TodoNavKey.kt` and its sealed interface:
   ```kotlin
     // BEFORE
-    sealed interface TemplateDestination
+    sealed interface TemplateNavKey
 
     // AFTER
-    sealed interface TodoDestination
+    sealed interface TodoNavKey
   ```
 
-- rename [TemplateNavHost.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/template/ui/navigation/TemplateNavHost.kt) to `TodoNavHost.kt` and its @Composable:
+- rename [TemplateNavDisplay.kt](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/kotlin/com/mitch/template/ui/navigation/TemplateNavDisplay.kt) to `TodoNavDisplay.kt` and its @Composable:
   ```kotlin
     // BEFORE
     @Composable
-    fun TemplateNavHost
+    fun TemplateNavDisplay
 
     // AFTER
     @Composable
-    fun TodoNavHost
+    fun TodoNavDisplay
   ```
 
 - in [user_preferences.proto](https://github.com/seve-andre/jetpack-compose-template/blob/main/app/src/main/proto/com/mitch/template/data/userprefs/user_preferences.proto):
